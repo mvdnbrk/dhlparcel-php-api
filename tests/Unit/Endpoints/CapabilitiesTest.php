@@ -42,7 +42,7 @@ class CapabilitiesTest extends TestCase
                 ],
                 'parcelType' => [
                     'key' => 'SMALL',
-                    'category' => ['value' => 'PARCEL'],
+                    'category' => 'PARCEL',
                     'minWeightKg' => 0,
                     'maxWeightKg' => 2,
                     'defaultWeightKg' => 1,

@@ -47,7 +47,7 @@ class Capabilities extends BaseEndpoint
 
             $capabilityResource->parcelType = new ParcelType([
                 'key' => $capability->parcelType->key,
-                'category' => $capability->parcelType->category->value ?? null,
+                'category' => $capability->parcelType->category ?? null,
                 'minWeightKg' => $capability->parcelType->minWeightKg,
                 'maxWeightKg' => $capability->parcelType->maxWeightKg,
                 'defaultWeightKg' => $capability->parcelType->defaultWeightKg,
