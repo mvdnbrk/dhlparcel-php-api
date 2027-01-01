@@ -65,8 +65,14 @@ abstract class BaseEndpoint
 
         if (json_last_error() != JSON_ERROR_NONE) {
             if ($response->getStatusCode() >= 400) {
+                $isPlainText = str_starts_with($response->getHeaderLine('Content-Type'), 'text/plain');
+
+                $message = $isPlainText && trim($body) !== ''
+                    ? trim($body)
+                    : "HTTP {$response->getStatusCode()} {$response->getReasonPhrase()}.";
+
                 throw new DhlParcelException(
-                    "Error executing API call: HTTP {$response->getStatusCode()} {$response->getReasonPhrase()}.",
+                    "Error executing API call: {$message}",
                     $response->getStatusCode(),
                     $response
                 );

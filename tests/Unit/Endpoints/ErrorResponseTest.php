@@ -57,6 +57,21 @@ class ErrorResponseTest extends TestCase
     }
 
     #[Test]
+    public function an_error_response_with_plain_text_uses_the_text_from_dhl(): void
+    {
+        $client = $this->clientReturning(new Response(404, ['Content-Type' => 'text/plain; charset=UTF-8'], 'No parcel found for the given key(s)'));
+
+        try {
+            $client->tracktrace->get('invalid');
+            $this->fail('Expected a DhlParcelException.');
+        } catch (DhlParcelException $e) {
+            $this->assertSame('Error executing API call: No parcel found for the given key(s)', $e->getMessage());
+            $this->assertSame(404, $e->getCode());
+            $this->assertTrue($e->hasResponse());
+        }
+    }
+
+    #[Test]
     public function an_error_response_with_json_uses_the_message_from_dhl(): void
     {
         $client = $this->clientReturning(new Response(400, ['Content-Type' => 'application/json'], '{"message":"Invalid request"}'));
