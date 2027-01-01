@@ -4,6 +4,12 @@ All notable changes to `dhlparcel-php-api` will be documented in this file.
 
 ## [Unreleased]
 
+## [v2.1.1] - 2027-01-01
+
+### Fixed
+- The parcel type `category` from the capabilities endpoint is now filled in. It was always `null`. [`#96`](https://github.com/mvdnbrk/dhlparcel-php-api/pull/96)
+- A plain text error from DHL, like "No parcel found for the given key(s)", now shows in the exception message instead of only the HTTP status. [`#97`](https://github.com/mvdnbrk/dhlparcel-php-api/pull/97)
+
 ## [v2.1.0] - 2026-11-25
 
 ### Added
@@ -215,7 +221,9 @@ All notable changes to `dhlparcel-php-api` will be documented in this file.
 
 ### Initial release
 
-[Unreleased]: https://github.com/mvdnbrk/dhlparcel-php-api/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/mvdnbrk/dhlparcel-php-api/compare/v2.1.1...HEAD
+[v2.1.1]: https://github.com/mvdnbrk/dhlparcel-php-api/compare/v2.1.0...v2.1.1
+[v2.1.0]: https://github.com/mvdnbrk/dhlparcel-php-api/compare/v2.0.0...v2.1.0
 [v2.0.0]: https://github.com/mvdnbrk/dhlparcel-php-api/compare/v1.5.0...v2.0.0
 [v1.5.0]: https://github.com/mvdnbrk/dhlparcel-php-api/compare/v1.4.1...v1.5.0
 [v1.4.1]: https://github.com/mvdnbrk/dhlparcel-php-api/compare/v1.4.0...v1.4.1
